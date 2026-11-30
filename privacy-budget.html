@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){var l;try{l=localStorage.getItem('calmtap-lang')}catch(e){}if(l!=='pl'&&l!=='en'){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();l=n.indexOf('pl')===0?'pl':'en'}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('calmtap-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t='light'}document.documentElement.setAttribute('data-theme',t)})()</script>
 </head>
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="pl">Przejdź do treści</span></a>
@@ -29,6 +30,10 @@
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="pl" aria-pressed="false">PL</button>
       </div>
+      <button type="button" class="theme-btn" aria-pressed="false" aria-label="Ciemny wygląd / Dark skin">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a7.6 7.6 0 1 0 10.6 10.6z"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -52,6 +57,7 @@
     <div class="card"><h2>Permissions</h2><p>The app does not request access to contacts, location, camera, microphone, photos or files.</p></div>
     <div class="card"><h2>Internet</h2><p>The app works fully offline and needs no internet connection for any feature.</p></div>
     <div class="card"><h2>Ads and analytics</h2><p>The app shows no ads and uses no analytics or third-party tracking libraries.</p></div>
+    <div class="card"><h2>This website</h2><p>The app collects nothing. This website (calmtapapps.github.io) uses Cloudflare Web Analytics, which counts page visits without cookies, without profiling and without personal data. We see how many people opened a page and where they came from — never who they are.</p></div>
     <div class="card"><h2>Children</h2><p>The app is not directed at children and collects no data from anyone, children included.</p></div>
     <div class="card"><h2>In-app purchases</h2><p>If the app offers paid features in the future, payment is handled by Google Play. We neither receive nor store your payment card details. This policy will be updated at that time.</p></div>
     <div class="card"><h2>When you write to us from the app</h2>
@@ -74,6 +80,7 @@
     <div class="card"><h2>Uprawnienia</h2><p>Aplikacja nie prosi o dostęp do kontaktów, lokalizacji, aparatu, mikrofonu, zdjęć ani plików.</p></div>
     <div class="card"><h2>Internet</h2><p>Aplikacja działa w pełni offline i nie potrzebuje połączenia z internetem do żadnej funkcji.</p></div>
     <div class="card"><h2>Reklamy i analityka</h2><p>Aplikacja nie wyświetla reklam i nie korzysta z narzędzi analitycznych ani zewnętrznych bibliotek śledzących.</p></div>
+    <div class="card"><h2>Ta strona internetowa</h2><p>Aplikacja nie zbiera żadnych danych. Ta strona (calmtapapps.github.io) korzysta z Cloudflare Web Analytics, które liczy odwiedziny bez ciasteczek, bez profilowania i bez danych osobowych. Widzimy, ile osób otworzyło stronę i skąd przyszły — nigdy kto to był.</p></div>
     <div class="card"><h2>Dzieci</h2><p>Aplikacja nie jest kierowana do dzieci i nie zbiera danych od nikogo, w tym od dzieci.</p></div>
     <div class="card"><h2>Zakupy w aplikacji</h2><p>Jeśli w przyszłości aplikacja udostępni funkcje płatne, płatność obsłuży Google Play. Nie otrzymujemy ani nie przechowujemy danych twojej karty płatniczej. Niniejsza polityka zostanie wtedy zaktualizowana.</p></div>
     <div class="card"><h2>Gdy piszesz do nas z aplikacji</h2>
@@ -98,5 +105,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97c4463d27084087ad2cec40b9a7f027"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="What time to leave · CalmTap" data-pl="O której wyjść · spokojny kalkulator · CalmTap">O której wyjść · spokojny kalkulator · CalmTap</title>
+<meta name="description" content="Godzina, na którą masz być, dojazd i wszystko, co trzeba zrobić przed wyjściem. Pokazujemy jedną dużą godzinę: o której zacząć się zbierać i o której wyjść.">
+<meta property="og:title" content="O której wyjść — jedna duża godzina">
+<meta property="og:description" content="Godzina spotkania, dojazd i lista rzeczy przed wyjściem. Zamiast liczenia w głowie jedna duża godzina. Darmowe, bez reklam i bez logowania.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){var l;try{l=localStorage.getItem('calmtap-lang')}catch(e){}if(l!=='pl'&&l!=='en'){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();l=n.indexOf('pl')===0?'pl':'en'}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('calmtap-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t='light'}document.documentElement.setAttribute('data-theme',t)})()</script>
+</head>
+<body class="page-tool">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="pl">Przejdź do treści</span></a>
+
+<div class="peek" id="peek" aria-hidden="true">
+  <div class="wrap peek-inner">
+    <span class="peek-item"><span class="peek-label"><span class="en">get ready</span><span class="pl">zbieraj się</span></span><b id="peek-ready">—</b></span>
+    <span class="peek-dot">·</span>
+    <span class="peek-item"><span class="peek-label"><span class="en">leave</span><span class="pl">wyjdź</span></span><b id="peek-leave">—</b></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" width="44" height="44" alt="">
+      <span>Calm<b>Tap</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps"><span class="en">Apps</span><span class="pl">Aplikacje</span></a>
+      <a href="./#design"><span class="en">How we design</span><span class="pl">Jak projektujemy</span></a>
+      <a href="support.html"><span class="en">Support</span><span class="pl">Pomoc</span></a>
+      <div class="lang-switch" role="group" aria-label="Language / Język">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      </div>
+      <button type="button" class="theme-btn" aria-pressed="false" aria-label="Ciemny wygląd / Dark skin">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a7.6 7.6 0 1 0 10.6 10.6z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow tool">
+
+  <div class="tool-head">
+    <h1><span class="en">What time to leave</span><span class="pl">O której wyjść</span></h1>
+    <p>
+      <span class="en">The hour you need to be there, the trip, and what you must do first — as one hour you can trust.</span>
+      <span class="pl">Godzina, na którą masz być, dojazd i to, co trzeba zrobić przedtem — jako jedna godzina, której można zaufać.</span>
+    </p>
+  </div>
+
+  <section class="glass answer" id="answer" aria-live="polite">
+    <p class="answer-empty" id="answer-empty">
+      <span class="en">Set the hour and the trip below, and your hour shows up here.</span>
+      <span class="pl">Ustaw niżej godzinę i dojazd, a Twoja godzina pojawi się tutaj.</span>
+    </p>
+
+    <div id="answer-full" hidden>
+      <div class="top-row">
+        <div class="answer-main">
+          <p class="answer-label"><span class="en">Start getting ready at</span><span class="pl">Zacznij się zbierać o</span></p>
+          <p class="answer-big" id="ready-at">—</p>
+        </div>
+
+        <div class="flip-box">
+          <p class="flip-caption"><span class="en">Until you leave</span><span class="pl">Do wyjścia</span></p>
+          <div class="flip" id="flip">
+            <div class="flip-group">
+              <span class="flip-card" id="d0">0</span><span class="flip-card" id="d1">0</span>
+              <span class="flip-unit"><span class="en">h</span><span class="pl">godz.</span></span>
+            </div>
+            <span class="flip-sep">:</span>
+            <div class="flip-group">
+              <span class="flip-card" id="d2">0</span><span class="flip-card" id="d3">0</span>
+              <span class="flip-unit">min</span>
+            </div>
+            <span class="flip-sep">:</span>
+            <div class="flip-group">
+              <span class="flip-card" id="d4">0</span><span class="flip-card" id="d5">0</span>
+              <span class="flip-unit"><span class="en">s</span><span class="pl">sek.</span></span>
+            </div>
+          </div>
+          <p class="answer-count" id="countdown"></p>
+          <button type="button" class="btn btn-glass btn-small" id="flip-btn" disabled>
+            <span class="en">Start the countdown</span><span class="pl">Włącz odliczanie</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile tile-leave">
+          <span class="tile-label"><span class="en">Leave at</span><span class="pl">Wyjdź o</span></span>
+          <b id="leave-at">—</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label"><span class="en">Be there at</span><span class="pl">Na miejscu</span></span>
+          <b id="t-arrive">—</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label"><span class="en">Trip</span><span class="pl">Dojazd</span></span>
+          <b id="t-travel">—</b>
+        </div>
+        <div class="tile">
+          <span class="tile-label"><span class="en">Spare</span><span class="pl">Zapas</span></span>
+          <b id="t-buffer">—</b>
+        </div>
+        <div class="tile tile-prep">
+          <span class="tile-label"><span class="en">Getting ready</span><span class="pl">Zbieranie się</span></span>
+          <b id="t-prep">—</b>
+        </div>
+      </div>
+
+      <div class="answer-actions">
+        <button type="button" class="btn btn-glass" id="ics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/><path d="M9 14.5l2 2 4-4"/></svg>
+          <span class="en">Remind me in the calendar</span><span class="pl">Przypomnij w kalendarzu</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <span id="sentinel" aria-hidden="true"></span>
+
+  <section class="glass block">
+    <h2 class="block-title"><span class="en">When and where</span><span class="pl">Kiedy i gdzie</span></h2>
+
+    <div class="field field-center">
+      <label class="field-label field-label-big" for="arrive">
+        <span class="en">What time do you need to be there?</span>
+        <span class="pl">O której masz tam być?</span>
+      </label>
+      <div class="time-row">
+        <input class="input input-time" type="time" id="arrive" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field">
+      <p class="field-label" id="travel-label">
+        <span class="en">How long is the trip?</span>
+        <span class="pl">Ile zajmuje dojazd?</span>
+      </p>
+      <div class="pills" id="travel" role="group" aria-labelledby="travel-label">
+        <button type="button" class="pill" data-min="5" aria-pressed="false">5 min</button>
+        <button type="button" class="pill" data-min="10" aria-pressed="false">10 min</button>
+        <button type="button" class="pill" data-min="15" aria-pressed="false">15 min</button>
+        <button type="button" class="pill" data-min="20" aria-pressed="false">20 min</button>
+        <button type="button" class="pill" data-min="30" aria-pressed="false">30 min</button>
+        <button type="button" class="pill" data-min="45" aria-pressed="false">45 min</button>
+        <button type="button" class="pill" data-min="60" aria-pressed="false">60 min</button>
+        <input class="input input-mins" type="number" id="travel-own" min="0" max="600" step="1" inputmode="numeric" autocomplete="off" placeholder="min" aria-label="Własna liczba minut / Your own minutes">
+      </div>
+    </div>
+
+    <div class="field maps">
+      <p class="field-label">
+        <span class="en">Don't know how long it takes?</span>
+        <span class="pl">Nie wiesz, ile zajmuje dojazd?</span>
+      </p>
+      <div class="pills" id="mode" role="group" aria-label="Jak jedziesz / How you travel">
+        <button type="button" class="pill" data-mode="driving" aria-pressed="true"><span class="en">by car</span><span class="pl">samochodem</span></button>
+        <button type="button" class="pill" data-mode="transit" aria-pressed="false"><span class="en">transit</span><span class="pl">komunikacją</span></button>
+        <button type="button" class="pill" data-mode="walking" aria-pressed="false"><span class="en">on foot</span><span class="pl">pieszo</span></button>
+      </div>
+      <div class="maps-row">
+        <input class="input input-dest" type="text" id="dest" autocomplete="off" placeholder="Pogodna 5, Kraków" aria-label="Gdzie jedziesz / Where you are going">
+        <a class="btn btn-glass maps-btn" id="maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span class="en">Check in Google Maps</span><span class="pl">Sprawdź w Google Maps</span>
+        </a>
+      </div>
+      <p class="field-hint">
+        <span class="en">Opens Google Maps in a new tab. We send nothing anywhere — the address stays in your browser.</span>
+        <span class="pl">Otwiera Google Maps w nowej karcie. My nic nigdzie nie wysyłamy — adres zostaje w Twojej przeglądarce.</span>
+      </p>
+    </div>
+
+    <div class="field">
+      <p class="field-label" id="buffer-label">
+        <span class="en">Spare time, just in case</span>
+        <span class="pl">Zapas na wszelki wypadek</span>
+      </p>
+      <div class="pills" id="buffer" role="group" aria-labelledby="buffer-label">
+        <button type="button" class="pill" data-min="0" aria-pressed="false"><span class="en">none</span><span class="pl">bez zapasu</span></button>
+        <button type="button" class="pill" data-min="5" aria-pressed="false">5 min</button>
+        <button type="button" class="pill" data-min="10" aria-pressed="true">10 min</button>
+        <button type="button" class="pill" data-min="15" aria-pressed="false">15 min</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass block">
+    <h2 class="block-title"><span class="en">Before you leave</span><span class="pl">Co musisz zrobić przed wyjściem</span></h2>
+    <p class="field-hint field-hint-top">
+      <span class="en">Tap what applies today. The minutes open right under it.</span>
+      <span class="pl">Dotknij tego, co dziś Cię dotyczy. Minuty otworzą się tuż pod spodem.</span>
+    </p>
+
+    <div class="cloud" id="cloud"></div>
+
+    <div class="field add">
+      <label class="field-label" for="own-name">
+        <span class="en">Add your own</span><span class="pl">Dodaj swoje</span>
+      </label>
+      <div class="maps-row">
+        <input class="input input-dest" type="text" id="own-name" autocomplete="off" placeholder="np. nakarmić kota">
+        <input class="input input-mins" type="number" id="own-mins" min="0" max="600" step="1" inputmode="numeric" placeholder="min" aria-label="Minuty / Minutes">
+        <button type="button" class="btn btn-glass" id="own-add"><span class="en">Add</span><span class="pl">Dodaj</span></button>
+      </div>
+    </div>
+
+    <p class="sum" id="prep-sum" hidden></p>
+  </section>
+
+  <div class="tool-foot">
+    <button type="button" class="btn btn-ghost" id="clear">
+      <span class="en">Clear everything</span><span class="pl">Wyczyść wszystko</span>
+    </button>
+    <p class="field-hint">
+      <span class="en">Your list and your minutes stay in this browser, so you don't have to tick them again tomorrow. Nothing is sent anywhere.</span>
+      <span class="pl">Twoja lista i Twoje minuty zostają w tej przeglądarce, żebyś nie zaznaczał ich od nowa następnego dnia. Nic nigdzie nie jest wysyłane.</span>
+    </p>
+  </div>
+
+  <section class="tool-more">
+    <h2><span class="en">Other calm tools</span><span class="pl">Inne spokojne narzędzia</span></h2>
+    <ul class="tool-more-list">
+      <li>
+        <span class="tool-more-name"><span class="en">Visible timer</span><span class="pl">Widoczny minutnik</span></span>
+        <span class="badge badge-amber"><span class="en">soon</span><span class="pl">wkrótce</span></span>
+      </li>
+      <li>
+        <span class="tool-more-name"><span class="en">Routine cards to print</span><span class="pl">Karty rutyny do druku</span></span>
+        <span class="badge badge-amber"><span class="en">soon</span><span class="pl">wkrótce</span></span>
+      </li>
+      <li>
+        <span class="tool-more-name"><span class="en">How long will this take?</span><span class="pl">Ile to zajmie?</span></span>
+        <span class="badge badge-amber"><span class="en">soon</span><span class="pl">wkrótce</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tool-studio">
+    <h2>CalmTap</h2>
+    <p>
+      <span class="en">We make calm, simple phone apps: two or three taps, big buttons, no red warnings. They work offline, with no account and no subscription.</span>
+      <span class="pl">Robimy spokojne, proste aplikacje na telefon: dwa, trzy dotknięcia, duże przyciski, bez czerwonych ostrzeżeń. Działają bez internetu, bez konta i bez abonamentu.</span>
+    </p>
+    <div class="actions" style="justify-content:flex-start;margin-top:18px">
+      <a class="btn btn-primary en" href="https://play.google.com/store/apps/details?id=com.calmtap.budget&amp;hl=en_US" target="_blank" rel="noopener">CalmTap Budget</a>
+      <a class="btn btn-primary pl" href="https://play.google.com/store/apps/details?id=com.calmtap.budget&amp;hl=pl" target="_blank" rel="noopener">Budżet domowy</a>
+      <a class="btn btn-secondary" href="./#apps"><span class="en">All our apps</span><span class="pl">Wszystkie nasze aplikacje</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span><a href="mailto:calmtap.apps@gmail.com">calmtap.apps@gmail.com</a></span>
+    <nav aria-label="Footer"><a href="https://www.facebook.com/calmtap.apps" rel="me">Facebook</a>
+      <a href="support.html"><span class="en">Support</span><span class="pl">Pomoc</span></a>
+      <a href="privacy-budget.html"><span class="en">Privacy policy</span><span class="pl">Polityka prywatności</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var STORE = 'calmtap-wyjsc';
+  var STEPS = [5, 10, 15, 20, 30];
+
+  var BASE = [
+    { id: 'carkeys', m: 5,  pl: 'kluczyki do auta',       en: 'car keys' },
+    { id: 'dress',   m: 10, pl: 'ubrać się',              en: 'get dressed' },
+    { id: 'wash',    m: 15, pl: 'umyć się',               en: 'wash up' },
+    { id: 'seat',    m: 5,  pl: 'fotelik',                en: 'buckle the child in' },
+    { id: 'eat',     m: 15, pl: 'zjeść coś',              en: 'eat something' },
+    { id: 'meds',    m: 5,  pl: 'wziąć leki',             en: 'take your meds' },
+    { id: 'fuel',    m: 10, pl: 'zatankować',             en: 'fuel up' },
+    { id: 'garage',  m: 5,  pl: 'auto z garażu',          en: 'car out of the garage' },
+    { id: 'bag',     m: 10, pl: 'spakować torbę',         en: 'pack the bag' },
+    { id: 'scrape',  m: 10, pl: 'odśnieżyć auto',         en: 'clear the car' },
+    { id: 'water',   m: 5,  pl: 'woda i przekąska',       en: 'water and a snack' },
+    { id: 'dog',     m: 15, pl: 'wyprowadzić psa',        en: 'walk the dog' },
+    { id: 'tidy',    m: 10, pl: 'ogarnąć kuchnię',        en: 'tidy the kitchen' },
+    { id: 'child',   m: 20, pl: 'przygotować dziecko',    en: 'get the child ready' },
+    { id: 'finish',  m: 10, pl: 'skończyć, co robisz',    en: 'finish what you are doing' },
+    { id: 'shoes',   m: 10, pl: 'buty i kurtka dziecka',  en: 'child: shoes and coat' },
+    { id: 'stuff',   m: 5,  pl: 'telefon, portfel, klucze', en: 'phone, wallet, keys' },
+    { id: 'check',   m: 5,  pl: 'piekarnik, żelazko, okna', en: 'oven, iron, windows' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var arrive = $('arrive'), travelOwn = $('travel-own'), dest = $('dest'), mapsLink = $('maps-link');
+  var cloud = $('cloud'), prepSum = $('prep-sum');
+  var empty = $('answer-empty'), full = $('answer-full');
+  var readyAt = $('ready-at'), leaveAt = $('leave-at'), countdown = $('countdown');
+  var tArrive = $('t-arrive'), tTravel = $('t-travel'), tBuffer = $('t-buffer'), tPrep = $('t-prep');
+  var peek = $('peek'), peekReady = $('peek-ready'), peekLeave = $('peek-leave'), sentinel = $('sentinel');
+  var icsBtn = $('ics'), clearBtn = $('clear');
+  var ownName = $('own-name'), ownMins = $('own-mins'), ownAdd = $('own-add');
+  var flipBtn = $('flip-btn');
+  var cards = [$('d0'), $('d1'), $('d2'), $('d3'), $('d4'), $('d5')];
+  var travelPills = document.querySelectorAll('#travel .pill');
+  var bufferPills = document.querySelectorAll('#buffer .pill');
+  var modePills = document.querySelectorAll('#mode .pill');
+
+  var state = { travel: null, buffer: 10, mode: 'driving', on: {}, mins: {}, own: [] };
+  var lastLeave = null, lastReady = null;
+  var target = null, ticker = null;
+
+  function isPl() { return document.documentElement.getAttribute('data-lang') === 'pl'; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function clock(t) { var m = ((t % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function mins(t) { return typeof state.mins[t.id] === 'number' ? state.mins[t.id] : t.m; }
+  function name(t) { return isPl() ? t.pl : (t.en || t.pl); }
+  function all() {
+    return BASE.concat(state.own).slice().sort(function (a, b) {
+      var la = name(a).length, lb = name(b).length;
+      return la === lb ? name(a).localeCompare(name(b)) : la - lb;
+    });
+  }
+  function total() {
+    var s = 0;
+    all().forEach(function (t) { if (state.on[t.id]) s += mins(t); });
+    return s;
+  }
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (!s || typeof s !== 'object') return;
+      if (typeof s.travel === 'number') state.travel = s.travel;
+      if (typeof s.buffer === 'number') state.buffer = s.buffer;
+      if (typeof s.mode === 'string') state.mode = s.mode;
+      if (s.on && typeof s.on === 'object') state.on = s.on;
+      if (s.mins && typeof s.mins === 'object') state.mins = s.mins;
+      if (Object.prototype.toString.call(s.own) === '[object Array]') state.own = s.own;
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  function pick(list, value, key) {
+    Array.prototype.forEach.call(list, function (p) {
+      var v = key === 'mode' ? p.dataset.mode : Number(p.dataset.min);
+      p.setAttribute('aria-pressed', v === value ? 'true' : 'false');
+    });
+  }
+
+  function drawCloud() {
+    cloud.innerHTML = '';
+    all().forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill pill-task';
+      b.setAttribute('aria-pressed', state.on[t.id] ? 'true' : 'false');
+      var n = document.createElement('span');
+      n.className = 'pill-name';
+      n.textContent = name(t);
+      var m = document.createElement('span');
+      m.className = 'pill-min';
+      m.textContent = mins(t);
+      b.appendChild(n); b.appendChild(m);
+      b.addEventListener('click', function () {
+        state.on[t.id] = !state.on[t.id];
+        save(); drawCloud(); render();
+      });
+      cloud.appendChild(b);
+
+      if (!state.on[t.id]) return;
+
+      var row = document.createElement('div');
+      row.className = 'picker';
+      var who = document.createElement('span');
+      who.className = 'picker-name';
+      who.textContent = name(t);
+      row.appendChild(who);
+      var box = document.createElement('div');
+      box.className = 'pills pills-tight';
+      STEPS.forEach(function (v) {
+        var c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'pill pill-tiny';
+        c.textContent = v;
+        c.setAttribute('aria-label', v + ' min');
+        c.setAttribute('aria-pressed', mins(t) === v ? 'true' : 'false');
+        c.addEventListener('click', function () {
+          state.mins[t.id] = v;
+          save(); drawCloud(); render();
+        });
+        box.appendChild(c);
+      });
+      var own = document.createElement('input');
+      own.type = 'number'; own.min = '0'; own.max = '600'; own.step = '1';
+      own.className = 'input input-mins input-mins-tiny';
+      own.setAttribute('inputmode', 'numeric');
+      own.setAttribute('aria-label', 'min');
+      own.placeholder = 'min';
+      own.value = STEPS.indexOf(mins(t)) === -1 ? mins(t) : '';
+      own.addEventListener('input', function () {
+        var v = Number(own.value);
+        if (own.value !== '' && !isNaN(v) && v >= 0) {
+          state.mins[t.id] = Math.min(v, 600);
+          save(); render();
+          var lab = cloud.querySelector('[data-min-for="' + t.id + '"]');
+          if (lab) lab.textContent = state.mins[t.id];
+          Array.prototype.forEach.call(box.querySelectorAll('.pill-tiny'), function (c) {
+            c.setAttribute('aria-pressed', 'false');
+          });
+        }
+      });
+      box.appendChild(own);
+      row.appendChild(box);
+      cloud.appendChild(row);
+      m.setAttribute('data-min-for', t.id);
+    });
+  }
+
+  function maps() {
+    var q = dest.value.trim();
+    var base = 'https://www.google.com/maps/dir/?api=1&travelmode=' + state.mode;
+    mapsLink.href = q ? base + '&destination=' + encodeURIComponent(q) : base;
+  }
+
+  function render() {
+    maps();
+    var t = total();
+    prepSum.hidden = t === 0;
+    prepSum.textContent = t === 0 ? '' : (isPl() ? 'Zbieranie się razem: ' : 'Getting ready, in total: ') + t + ' min';
+
+    var p = arrive.value ? arrive.value.split(':') : null;
+    var ok = p && p.length >= 2 && p[0] !== '' && state.travel !== null && state.travel >= 0;
+
+    if (!ok) {
+      full.hidden = true; empty.hidden = false;
+      lastLeave = lastReady = null;
+      peek.classList.remove('peek-on');
+      stopTimer();
+      flipBtn.disabled = true;
+      setCards('000000');
+      return;
+    }
+
+    var arriveMin = Number(p[0]) * 60 + Number(p[1]);
+    lastLeave = arriveMin - state.travel - state.buffer;
+    lastReady = lastLeave - t;
+
+    readyAt.textContent = clock(lastReady);
+    leaveAt.textContent = clock(lastLeave);
+    peekReady.textContent = clock(lastReady);
+    peekLeave.textContent = clock(lastLeave);
+    tArrive.textContent = clock(arriveMin);
+    tTravel.textContent = state.travel + ' min';
+    tBuffer.textContent = state.buffer + ' min';
+    tPrep.textContent = t + ' min';
+
+    flipBtn.disabled = false;
+    if (ticker) target = leaveDate();
+    paint();
+    tick();
+    empty.hidden = true; full.hidden = false;
+  }
+
+  function tick() {
+    if (lastReady === null) { countdown.textContent = ''; return; }
+    var now = new Date();
+    var diff = ((lastReady - (now.getHours() * 60 + now.getMinutes())) % 1440 + 1440) % 1440;
+    var pl = isPl();
+    if (diff === 0) { countdown.textContent = pl ? 'Pora się zbierać.' : 'Time to get ready.'; return; }
+    if (diff > 720) { countdown.textContent = pl ? 'Godzina zbierania się minęła.' : 'The hour to get ready has passed.'; return; }
+    var h = Math.floor(diff / 60), m = diff % 60;
+    var when = h > 0 ? h + (pl ? ' godz. ' : ' h ') + m + ' min' : m + ' min';
+    countdown.textContent = pl ? 'Zbierasz się za ' + when + '.' : 'You get ready in ' + when + '.';
+  }
+
+  /* ---------- flip countdown ---------- */
+
+  function setCards(str) {
+    for (var i = 0; i < 6; i++) {
+      var ch = str.charAt(i);
+      if (cards[i].textContent !== ch) {
+        cards[i].textContent = ch;
+        cards[i].classList.remove('flip-go');
+        void cards[i].offsetWidth;
+        cards[i].classList.add('flip-go');
+      }
+    }
+  }
+
+  function leaveDate() {
+    var now = new Date();
+    var m = ((lastLeave % 1440) + 1440) % 1440;
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(m / 60), m % 60, 0, 0);
+    if (d.getTime() <= now.getTime()) d.setDate(d.getDate() + 1);
+    return d;
+  }
+
+  function paint() {
+    if (lastLeave === null) { setCards('000000'); return; }
+    var aim = target || leaveDate();
+    var left = Math.floor((aim.getTime() - Date.now()) / 1000);
+    if (left <= 0) {
+      setCards('000000');
+      if (ticker) stopTimer();
+      countdown.textContent = isPl() ? 'Pora wyjść.' : 'Time to go.';
+      return;
+    }
+    var h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
+    if (h > 99) h = 99;
+    setCards(pad(h) + pad(m) + pad(s));
+  }
+
+  function startTimer() {
+    if (lastLeave === null) return;
+    target = leaveDate();
+    paint();
+    ticker = setInterval(paint, 1000);
+    flipBtn.querySelectorAll('.pl')[0].textContent = 'Zatrzymaj';
+    flipBtn.querySelectorAll('.en')[0].textContent = 'Stop';
+    flipBtn.classList.add('btn-running');
+  }
+
+  function stopTimer() {
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    target = null;
+    flipBtn.querySelectorAll('.pl')[0].textContent = 'Włącz odliczanie';
+    flipBtn.querySelectorAll('.en')[0].textContent = 'Start the countdown';
+    flipBtn.classList.remove('btn-running');
+  }
+
+  flipBtn.addEventListener('click', function () {
+    if (ticker) { stopTimer(); paint(); tick(); }
+    else { startTimer(); }
+  });
+
+  /* ---------- calendar ---------- */
+
+  function two(n) { return n < 10 ? '0' + n : '' + n; }
+  function stamp(minutesOfDay) {
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var m = ((minutesOfDay % 1440) + 1440) % 1440;
+    if (m < nowMin) d.setDate(d.getDate() + 1);
+    return '' + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate())
+      + 'T' + two(Math.floor(m / 60)) + two(m % 60) + '00';
+  }
+
+  icsBtn.addEventListener('click', function () {
+    if (lastReady === null) return;
+    var pl = isPl();
+    var title = pl ? 'Zacznij się zbierać — wyjście o ' + clock(lastLeave)
+                   : 'Start getting ready — leave at ' + clock(lastLeave);
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CalmTap//O ktorej wyjsc//PL',
+      'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@calmtap',
+      'DTSTAMP:' + stamp(lastReady) + 'Z', 'DTSTART:' + stamp(lastReady), 'DTEND:' + stamp(lastLeave),
+      'SUMMARY:' + title,
+      'DESCRIPTION:' + (pl ? 'Przypomnienie z narzedzia CalmTap' : 'Reminder from the CalmTap tool'),
+      'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + title,
+      'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    var url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a');
+    a.href = url; a.download = 'wyjscie.ics';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+
+  /* ---------- inputs ---------- */
+
+  Array.prototype.forEach.call(travelPills, function (p) {
+    p.addEventListener('click', function () {
+      state.travel = Number(p.dataset.min);
+      travelOwn.value = '';
+      pick(travelPills, state.travel);
+      save(); render();
+    });
+  });
+  Array.prototype.forEach.call(bufferPills, function (p) {
+    p.addEventListener('click', function () {
+      state.buffer = Number(p.dataset.min);
+      pick(bufferPills, state.buffer);
+      save(); render();
+    });
+  });
+  Array.prototype.forEach.call(modePills, function (p) {
+    p.addEventListener('click', function () {
+      state.mode = p.dataset.mode;
+      pick(modePills, state.mode, 'mode');
+      save(); maps();
+    });
+  });
+
+  travelOwn.addEventListener('input', function () {
+    if (travelOwn.value === '') { state.travel = null; }
+    else {
+      var n = Number(travelOwn.value);
+      state.travel = isNaN(n) || n < 0 ? null : Math.min(n, 600);
+    }
+    pick(travelPills, -1);
+    save(); render();
+  });
+
+  dest.addEventListener('input', maps);
+  arrive.addEventListener('input', render);
+  arrive.addEventListener('change', render);
+
+  ownAdd.addEventListener('click', function () {
+    var n = ownName.value.trim();
+    if (!n) { ownName.focus(); return; }
+    var v = Number(ownMins.value);
+    var m = ownMins.value === '' || isNaN(v) || v < 0 ? 10 : Math.min(v, 600);
+    var id = 'own-' + Date.now();
+    state.own.push({ id: id, m: m, pl: n, en: n });
+    state.on[id] = true;
+    ownName.value = ''; ownMins.value = '';
+    save(); drawCloud(); render();
+  });
+  ownName.addEventListener('keydown', function (e) { if (e.key === 'Enter') ownAdd.click(); });
+
+  clearBtn.addEventListener('click', function () {
+    stopTimer();
+    state = { travel: null, buffer: 10, mode: 'driving', on: {}, mins: {}, own: [] };
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    arrive.value = ''; travelOwn.value = ''; dest.value = '';
+    setCards('000000');
+    pick(travelPills, -1); pick(bufferPills, 10); pick(modePills, 'driving', 'mode');
+    drawCloud(); render();
+    arrive.focus();
+  });
+
+  function placeholders() {
+    var pl = isPl();
+    dest.placeholder = pl ? 'Pogodna 5, Kraków' : '5 Market Street, Leeds';
+    ownName.placeholder = pl ? 'np. nakarmić kota' : 'e.g. feed the cat';
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      placeholders();
+      drawCloud();
+      render();
+    });
+  });
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting && lastReady !== null) peek.classList.add('peek-on');
+      else peek.classList.remove('peek-on');
+    }, { threshold: 0 }).observe(sentinel);
+  }
+
+  load();
+  if (state.travel !== null) {
+    pick(travelPills, state.travel);
+    if ([5, 10, 15, 20, 30, 45, 60].indexOf(state.travel) === -1) travelOwn.value = state.travel;
+  }
+  pick(bufferPills, state.buffer);
+  pick(modePills, state.mode, 'mode');
+  placeholders();
+  drawCloud(); render();
+  setInterval(tick, 30000);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97c4463d27084087ad2cec40b9a7f027"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
