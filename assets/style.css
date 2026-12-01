@@ -656,3 +656,177 @@ html[data-theme="dark"] .chosen-row + .chosen-row{border-top-color:var(--line)}
 .app-soon-lead{margin:0 auto;max-width:560px;color:var(--muted)}
 .app-soon-actions{display:flex;justify-content:center;margin-top:18px}
 .app-soon .field-hint{max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ============================================================
+   VISIBLE TIMER — the dial (minutnik.html)
+   One shape language with "O której wyjść": glass plate,
+   dark flip-style cards for the digits.
+   ============================================================ */
+
+.timer-stage{padding:26px 24px 28px;text-align:center}
+.timer-what{margin:0 0 2px;min-height:20px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);word-break:break-word}
+
+.dial-wrap{
+  position:relative;width:min(400px,76vw);margin:12px auto 0;
+  aspect-ratio:1 / 1;container-type:size;
+}
+@supports not (aspect-ratio:1 / 1){.dial-wrap{height:min(400px,76vw)}}
+.dial{width:100%;height:100%;overflow:visible}
+
+/* the glass plate under everything: a 6px bevelled rim */
+.dial-plate{fill:url(#plate)}
+.pl-a{stop-color:#FFFFFF}
+.pl-b{stop-color:#CFDED4}
+
+/* the empty part of the face */
+.dial-track{fill:url(#track)}
+.tr-a{stop-color:#F8FBF8}
+.tr-b{stop-color:#E3ECE6}
+
+/* the colour that shrinks */
+.dial-wedge,.dial-full{fill:url(#wedge)}
+.stop-a{stop-color:#B9E2C7}
+.stop-m{stop-color:#59A479}
+.stop-b{stop-color:#235737}
+
+.dial-tick{stroke:rgba(255,255,255,.72);stroke-width:2.4;stroke-linecap:round}
+
+/* glass: one soft highlight, one bevel ring, one outer edge */
+.dial-gloss{fill:url(#gloss)}
+.gl-a{stop-color:rgba(255,255,255,.46)}
+.gl-b{stop-color:rgba(255,255,255,0)}
+.dial-rim{stroke:url(#rim);stroke-width:2.6}
+.rim-a{stop-color:rgba(255,255,255,.95)}
+.rim-b{stop-color:rgba(31,58,43,.30)}
+.dial-edge{stroke:rgba(31,58,43,.16);stroke-width:1}
+
+.dial{filter:drop-shadow(0 14px 24px rgba(31,58,43,.26))}
+
+/* ---- the clock in the middle: cards, like the counter in the first tool ---- */
+
+.dial-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.dial-clock{display:flex;align-items:stretch;justify-content:center;gap:2.4cqw}
+.dc-card{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:15.5cqw;height:22cqw;border-radius:3.6cqw;
+  font-size:15cqw;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;
+  color:#F4FAF5;
+  background:linear-gradient(180deg,#31563D 0%,#2B4A34 49.6%,#1C3222 50.4%,#152619 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.16) inset,
+    0 0 0 1px rgba(255,255,255,.10) inset,
+    0 10px 22px -10px rgba(10,22,14,.78);
+  transform-style:preserve-3d;
+}
+.dc-card::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.42)}
+.dc-sep{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:4cqw;font-size:10cqw;line-height:1;font-weight:500;
+  color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(10,22,14,.6);
+}
+.dial-clock.dc-long{gap:1.6cqw}
+.dial-clock.dc-long .dc-card{width:11cqw;height:16cqw;border-radius:2.8cqw;font-size:10.5cqw}
+.dial-clock.dc-long .dc-sep{width:3cqw;font-size:7cqw}
+
+@keyframes dcGo{
+  0%{transform:rotateX(0deg)}
+  45%{transform:rotateX(-82deg)}
+  55%{transform:rotateX(82deg)}
+  100%{transform:rotateX(0deg)}
+}
+.dc-go{animation:dcGo .32s ease-in-out}
+@media (prefers-reduced-motion:reduce){.dc-go{animation:none}}
+
+@supports not (container-type:size){
+  .dial-clock{gap:9px}
+  .dc-card{width:clamp(44px,13vw,62px);height:clamp(62px,18vw,88px);border-radius:12px;font-size:clamp(34px,11vw,56px)}
+  .dc-sep{width:16px;font-size:clamp(22px,6vw,36px)}
+  .dial-clock.dc-long .dc-card{width:clamp(32px,9vw,44px);height:clamp(44px,13vw,62px);font-size:clamp(24px,8vw,38px)}
+}
+
+/* ---- done: the face goes calm, never red ---- */
+.dial-done .tr-a{stop-color:#D9EEE0}
+.dial-done .tr-b{stop-color:#B9DEC8}
+.dial-done .dc-card{background:linear-gradient(180deg,#37624A 0%,#2F553F 49.6%,#203A28 50.4%,#19301F 100%)}
+
+.timer-status{margin:22px auto 0;max-width:420px;min-height:26px;font-size:17px;color:var(--muted)}
+.timer-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.timer-controls .btn svg{width:22px;height:22px;flex:none}
+.btn-big{min-height:64px;padding:0 34px;font-size:19px}
+.timer-undo{display:flex;justify-content:center;margin-top:14px}
+.timer-undo .btn{min-height:46px;padding:0 20px;font-size:15px;gap:8px}
+
+/* ============================================================
+   BIG SCREEN — the dial alone, on black
+   ============================================================ */
+
+.only-focus{display:none}
+body.timer-focus .only-focus{display:inline-flex}
+body.timer-focus .site-header,
+body.timer-focus .peek,
+body.timer-focus .tool-head,
+body.timer-focus .block,
+body.timer-focus .tool-foot,
+body.timer-focus .tool-more,
+body.timer-focus .tool-studio,
+body.timer-focus .site-footer,
+body.timer-focus #big{display:none}
+
+body.timer-focus{background:#06100A;overflow:hidden}
+body.timer-focus main{max-width:none;padding:0}
+body.timer-focus .timer-stage{
+  background:none;border:0;box-shadow:none;border-radius:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  margin:0;padding:16px 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;min-height:100dvh;
+}
+body.timer-focus .dial-wrap{width:min(58vh,86vw);margin:0}
+body.timer-focus .timer-what{color:#9FD4B0;font-size:15px}
+body.timer-focus .timer-status{color:rgba(232,241,234,.72)}
+body.timer-focus .timer-controls{margin-top:26px}
+body.timer-focus .btn-glass{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);color:#DCEDE2}
+body.timer-focus .btn-glass:hover{background:rgba(255,255,255,.17);color:#FFFFFF}
+body.timer-focus .btn-primary{background:#2E7A4E;color:#F2F8F3}
+body.timer-focus .btn-primary:hover{background:#368A59}
+body.timer-focus .btn-ghost{border-color:rgba(255,255,255,.20);color:rgba(232,241,234,.7)}
+
+/* on black the face is dark too, whatever skin the page is in */
+body.timer-focus .pl-a{stop-color:#31453A}
+body.timer-focus .pl-b{stop-color:#0A140E}
+body.timer-focus .tr-a{stop-color:#17221B}
+body.timer-focus .tr-b{stop-color:#0C1410}
+body.timer-focus .dial-tick{stroke:rgba(255,255,255,.30)}
+body.timer-focus .rim-a{stop-color:rgba(255,255,255,.26)}
+body.timer-focus .rim-b{stop-color:rgba(0,0,0,.55)}
+body.timer-focus .gl-a{stop-color:rgba(255,255,255,.16)}
+body.timer-focus .dial-edge{stroke:rgba(255,255,255,.10)}
+body.timer-focus .dial{filter:drop-shadow(0 18px 34px rgba(0,0,0,.75))}
+body.timer-focus .dial-done .tr-a{stop-color:#203C2A}
+body.timer-focus .dial-done .tr-b{stop-color:#132218}
+
+@media (max-width:640px){
+  .timer-stage{padding:20px 16px 24px}
+  .dial-wrap{width:min(340px,84vw)}
+  @supports not (aspect-ratio:1 / 1){.dial-wrap{height:min(340px,84vw)}}
+  .timer-status{font-size:16px}
+  .btn-big{min-height:60px;padding:0 28px;font-size:18px}
+  body.timer-focus .dial-wrap{width:min(54vh,90vw)}
+}
+
+/* ---- dark skin, normal page ---- */
+html[data-theme="dark"] .pl-a{stop-color:#2B3F34}
+html[data-theme="dark"] .pl-b{stop-color:#0F1A14}
+html[data-theme="dark"] .tr-a{stop-color:#18231C}
+html[data-theme="dark"] .tr-b{stop-color:#0E1712}
+html[data-theme="dark"] .stop-a{stop-color:#79BE95}
+html[data-theme="dark"] .stop-m{stop-color:#3F8560}
+html[data-theme="dark"] .stop-b{stop-color:#1A4530}
+html[data-theme="dark"] .dial-tick{stroke:rgba(255,255,255,.28)}
+html[data-theme="dark"] .rim-a{stop-color:rgba(255,255,255,.22)}
+html[data-theme="dark"] .rim-b{stop-color:rgba(0,0,0,.5)}
+html[data-theme="dark"] .gl-a{stop-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .dial-edge{stroke:rgba(255,255,255,.08)}
+html[data-theme="dark"] .dial{filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))}
+html[data-theme="dark"] .dial-done .tr-a{stop-color:#203C2A}
+html[data-theme="dark"] .dial-done .tr-b{stop-color:#132218}

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Visible timer · calm countdown · CalmTap" data-pl="Minutnik, na którym widać czas · bez reklam · CalmTap">Minutnik, na którym widać czas · bez reklam · CalmTap</title>
+<meta name="description" content="Spokojny minutnik z dużą tarczą: kolor ubywa, więc czas widać z drugiego końca pokoju. Dla dzieci i dla dorosłych z ADHD. Bez reklam, bez logowania, bez zapisywania czegokolwiek.">
+<meta property="og:title" content="Minutnik, na którym widać czas">
+<meta property="og:description" content="Duża tarcza, z której ubywa kolor — czas widać bez czytania cyfr. Dla dziecka i dla dorosłego z ADHD. Darmowe, bez reklam i bez logowania.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261130c">
+<script>(function(){var l;try{l=localStorage.getItem('calmtap-lang')}catch(e){}if(l!=='pl'&&l!=='en'){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();l=n.indexOf('pl')===0?'pl':'en'}document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('calmtap-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t='light'}document.documentElement.setAttribute('data-theme',t)})()</script>
+</head>
+<body class="page-tool">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="pl">Przejdź do treści</span></a>
+
+<div class="peek" id="peek" aria-hidden="true">
+  <div class="wrap peek-inner">
+    <span class="peek-item"><span class="peek-label"><span class="en">left</span><span class="pl">zostało</span></span><b id="peek-time">—</b></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" width="44" height="44" alt="">
+      <span>Calm<b>Tap</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#apps"><span class="en">Apps</span><span class="pl">Aplikacje</span></a>
+      <a href="./#tools"><span class="en">Tools</span><span class="pl">Narzędzia</span></a>
+      <a href="./#design"><span class="en">How we design</span><span class="pl">Jak projektujemy</span></a>
+      <a href="support.html"><span class="en">Support</span><span class="pl">Pomoc</span></a>
+      <div class="lang-switch" role="group" aria-label="Language / Język">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      </div>
+      <button type="button" class="theme-btn" aria-pressed="false" aria-label="Ciemny wygląd / Dark skin">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a7.6 7.6 0 1 0 10.6 10.6z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow tool">
+
+  <div class="tool-head">
+    <h1><span class="en">A timer you can see</span><span class="pl">Minutnik, na którym widać czas</span></h1>
+    <p>
+      <span class="en">The colour shrinks as the time runs out, so you can see how much is left from across the room — without reading any digits.</span>
+      <span class="pl">Kolor ubywa razem z czasem, więc widać go z drugiego końca pokoju — bez czytania cyfr.</span>
+    </p>
+  </div>
+
+  <section class="glass timer-stage" id="stage">
+    <p class="timer-what" id="what-out"></p>
+
+    <div class="dial-wrap" id="dial-wrap">
+      <svg class="dial" id="dial" viewBox="0 0 200 200" role="img" aria-hidden="true">
+        <defs>
+          <radialGradient id="plate" cx="32%" cy="22%" r="88%">
+            <stop class="pl-a" offset="0"/>
+            <stop class="pl-b" offset="1"/>
+          </radialGradient>
+          <linearGradient id="track" x1="0" y1="0" x2="0" y2="1">
+            <stop class="tr-a" offset="0"/>
+            <stop class="tr-b" offset="1"/>
+          </linearGradient>
+          <linearGradient id="wedge" x1="0" y1="0" x2="1" y2="1">
+            <stop class="stop-a" offset="0"/>
+            <stop class="stop-m" offset="0.52"/>
+            <stop class="stop-b" offset="1"/>
+          </linearGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+            <stop class="rim-a" offset="0"/>
+            <stop class="rim-b" offset="1"/>
+          </linearGradient>
+          <radialGradient id="gloss" cx="50%" cy="50%" r="50%">
+            <stop class="gl-a" offset="0"/>
+            <stop class="gl-b" offset="1"/>
+          </radialGradient>
+          <clipPath id="face"><circle cx="100" cy="100" r="92"/></clipPath>
+        </defs>
+        <circle class="dial-plate" cx="100" cy="100" r="98"/>
+        <circle class="dial-track" cx="100" cy="100" r="92"/>
+        <circle class="dial-full" id="dial-full" cx="100" cy="100" r="92" style="display:none"/>
+        <path class="dial-wedge" id="dial-wedge" d=""/>
+        <g class="dial-ticks">
+          <line class="dial-tick" x1="100" y1="21" x2="100" y2="10"/>
+          <line class="dial-tick" x1="139.5" y1="31.58" x2="145" y2="22.06"/>
+          <line class="dial-tick" x1="168.42" y1="60.5" x2="177.94" y2="55"/>
+          <line class="dial-tick" x1="179" y1="100" x2="190" y2="100"/>
+          <line class="dial-tick" x1="168.42" y1="139.5" x2="177.94" y2="145"/>
+          <line class="dial-tick" x1="139.5" y1="168.42" x2="145" y2="177.94"/>
+          <line class="dial-tick" x1="100" y1="179" x2="100" y2="190"/>
+          <line class="dial-tick" x1="60.5" y1="168.42" x2="55" y2="177.94"/>
+          <line class="dial-tick" x1="31.58" y1="139.5" x2="22.06" y2="145"/>
+          <line class="dial-tick" x1="21" y1="100" x2="10" y2="100"/>
+          <line class="dial-tick" x1="31.58" y1="60.5" x2="22.06" y2="55"/>
+          <line class="dial-tick" x1="60.5" y1="31.58" x2="55" y2="22.06"/>
+        </g>
+        <g clip-path="url(#face)">
+          <ellipse class="dial-gloss" cx="92" cy="54" rx="66" ry="38"/>
+        </g>
+        <circle class="dial-rim" cx="100" cy="100" r="92" fill="none"/>
+        <circle class="dial-edge" cx="100" cy="100" r="98" fill="none"/>
+      </svg>
+      <div class="dial-face">
+        <div class="dial-clock" id="clock" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <p class="timer-status" id="status" aria-live="polite">
+      <span class="en">Set for 10 minutes.</span><span class="pl">Ustawione na 10 minut.</span>
+    </p>
+
+    <div class="timer-controls">
+      <button type="button" class="btn btn-primary btn-big" id="go">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="go-icon-play"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="go-icon-pause" style="display:none"><rect x="7" y="5.5" width="3.6" height="13" rx="1.2"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.2"/></svg>
+        <span id="go-text"><span class="en">Start</span><span class="pl">Start</span></span>
+      </button>
+      <button type="button" class="btn btn-glass" id="plus5" hidden>+5 min</button>
+      <button type="button" class="btn btn-glass" id="again" hidden>
+        <span class="en">Start over</span><span class="pl">Od nowa</span>
+      </button>
+      <button type="button" class="btn btn-glass" id="big">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>
+        <span class="en">Big screen</span><span class="pl">Duży ekran</span>
+      </button>
+      <button type="button" class="btn btn-glass only-focus" id="small">
+        <span class="en">Back</span><span class="pl">Wróć</span>
+      </button>
+    </div>
+
+    <div class="timer-undo" id="undo-row" hidden>
+      <button type="button" class="btn btn-ghost btn-small" id="undo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:19px;height:19px"><path d="M4 9h11a4.5 4.5 0 0 1 0 9H9"/><path d="M7.5 5.5L4 9l3.5 3.5"/></svg>
+        <span class="en">Undo</span><span class="pl">Cofnij</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="glass block">
+    <h2 class="block-title"><span class="en">How long?</span><span class="pl">Ile czasu?</span></h2>
+    <div class="pills pills-center" id="presets">
+      <button type="button" class="pill pill-tiny" data-min="1" aria-pressed="false">1 min</button>
+      <button type="button" class="pill pill-tiny" data-min="2" aria-pressed="false">2 min</button>
+      <button type="button" class="pill pill-tiny" data-min="3" aria-pressed="false">3 min</button>
+      <button type="button" class="pill pill-tiny" data-min="5" aria-pressed="false">5 min</button>
+      <button type="button" class="pill pill-tiny" data-min="10" aria-pressed="true">10 min</button>
+      <button type="button" class="pill pill-tiny" data-min="15" aria-pressed="false">15 min</button>
+      <button type="button" class="pill pill-tiny" data-min="20" aria-pressed="false">20 min</button>
+      <button type="button" class="pill pill-tiny" data-min="25" aria-pressed="false">25 min</button>
+      <button type="button" class="pill pill-tiny" data-min="30" aria-pressed="false">30 min</button>
+      <button type="button" class="pill pill-tiny" data-min="45" aria-pressed="false">45 min</button>
+      <button type="button" class="pill pill-tiny" data-min="60" aria-pressed="false">60 min</button>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="own"><span class="en">Or your own number of minutes</span><span class="pl">Albo własna liczba minut</span></label>
+      <div class="pills pills-center">
+        <input class="input input-mins" id="own" type="number" min="1" max="180" step="1" inputmode="numeric" placeholder="12">
+        <button type="button" class="btn btn-glass btn-small" id="own-set">
+          <span class="en">Set</span><span class="pl">Ustaw</span>
+        </button>
+      </div>
+      <p class="field-hint"><span class="en">From 1 to 180 minutes.</span><span class="pl">Od 1 do 180 minut.</span></p>
+    </div>
+  </section>
+
+  <section class="glass block">
+    <h2 class="block-title"><span class="en">What is it for?</span><span class="pl">Na co ten czas?</span></h2>
+    <p class="field-hint field-hint-top">
+      <span class="en">Optional. The name shows above the dial, so a child can see what the colour is counting down to.</span>
+      <span class="pl">Nie trzeba wypełniać. Nazwa pojawi się nad tarczą — dziecko widzi wtedy, do czego ubywa kolor.</span>
+    </p>
+    <div class="pills">
+      <input class="input input-dest" id="what" type="text" maxlength="40" data-ph-pl="np. mycie zębów, czytanie, zabawa" data-ph-en="e.g. brushing teeth, reading, play">
+    </div>
+
+    <div class="field">
+      <span class="field-label"><span class="en">At the end</span><span class="pl">Na koniec</span></span>
+      <div class="pills" id="opts">
+        <button type="button" class="pill" id="opt-sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><path d="M11 5.5L6.5 9.5H3.5v5h3L11 18.5z"/><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+          <span class="en">Gentle sound</span><span class="pl">Delikatny dźwięk</span>
+        </button>
+        <button type="button" class="pill" id="opt-vibro" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><rect x="8" y="3.5" width="8" height="17" rx="2.2"/><path d="M4.5 9v6M19.5 9v6"/></svg>
+          <span class="en">Vibration</span><span class="pl">Wibracja</span>
+        </button>
+        <button type="button" class="pill" id="opt-wake" aria-pressed="true" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><rect x="3.5" y="5" width="17" height="12" rx="2.4"/><path d="M8.5 20h7"/></svg>
+          <span class="en">Keep the screen on</span><span class="pl">Ekran nie gaśnie</span>
+        </button>
+      </div>
+      <p class="field-hint">
+        <span class="en">No alarm, no flashing, no red. One quiet chime, twice.</span>
+        <span class="pl">Bez alarmu, bez migania, bez czerwieni. Jeden spokojny dźwięk, dwa razy.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="glass block app-soon">
+    <h2 class="block-title"><span class="en">A phone app is coming</span><span class="pl">Będzie aplikacja na telefon</span></h2>
+    <p class="app-soon-lead">
+      <span class="en">This browser tool is free and stays free. The app will hold several timers side by side, keep your own names, and run with the screen locked.</span>
+      <span class="pl">To narzędzie w przeglądarce jest darmowe i takie zostanie. Aplikacja utrzyma kilka minutników obok siebie, zapamięta Twoje nazwy i będzie odliczać przy zablokowanym ekranie.</span>
+    </p>
+    <div class="app-soon-actions">
+      <a class="btn btn-glass en" href="mailto:calmtap.apps@gmail.com?subject=Notify%20me%20about%20the%20CalmTap%20timer&amp;body=I%27d%20like%20to%20know%20when%20the%20visible%20timer%20app%20is%20in%20the%20store.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        Tell me when it is ready
+      </a>
+      <a class="btn btn-glass pl" href="mailto:calmtap.apps@gmail.com?subject=Powiadom%20mnie%20o%20minutniku%20CalmTap&amp;body=Chc%C4%99%20wiedzie%C4%87%2C%20kiedy%20minutnik%20b%C4%99dzie%20w%20sklepie.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        Powiadom mnie, gdy będzie gotowa
+      </a>
+    </div>
+    <p class="field-hint">
+      <span class="en">We write once, on the day the app lands in the store. Your address stays in our mailbox and goes nowhere else.</span>
+      <span class="pl">Napiszemy jeden raz — w dniu, w którym aplikacja pojawi się w sklepie. Adres zostaje w naszej skrzynce i nikomu go nie przekazujemy.</span>
+    </p>
+  </section>
+
+  <div class="tool-foot">
+    <button type="button" class="btn btn-ghost" id="clear">
+      <span class="en">Clear everything</span><span class="pl">Wyczyść wszystko</span>
+    </button>
+    <p class="field-hint">
+      <span class="en">Your minutes, your name for the timer and these three switches stay in this browser, so you don't have to set them again. Nothing is sent anywhere.</span>
+      <span class="pl">Twoje minuty, nazwa i te trzy przełączniki zostają w tej przeglądarce, żebyś nie ustawiał ich od nowa. Nic nigdzie nie jest wysyłane.</span>
+    </p>
+  </div>
+
+  <section class="tool-more">
+    <h2><span class="en">Other calm tools</span><span class="pl">Inne spokojne narzędzia</span></h2>
+    <ul class="tool-more-list">
+      <li>
+        <span class="tool-more-name"><span class="en">What time to leave</span><span class="pl">O której wyjść</span></span>
+        <a class="card-link" style="margin:0" href="o-ktorej-wyjsc.html"><span class="en">Open</span><span class="pl">Otwórz</span></a>
+      </li>
+      <li>
+        <span class="tool-more-name"><span class="en">Routine cards to print</span><span class="pl">Karty rutyny do druku</span></span>
+        <span class="badge badge-amber"><span class="en">soon</span><span class="pl">wkrótce</span></span>
+      </li>
+      <li>
+        <span class="tool-more-name"><span class="en">How long will this take?</span><span class="pl">Ile to zajmie?</span></span>
+        <span class="badge badge-amber"><span class="en">soon</span><span class="pl">wkrótce</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tool-studio">
+    <h2>CalmTap</h2>
+    <p>
+      <span class="en">We make calm, simple phone apps: two or three taps, big buttons, no red warnings. They work offline, with no account and no subscription.</span>
+      <span class="pl">Robimy spokojne, proste aplikacje na telefon: dwa, trzy dotknięcia, duże przyciski, bez czerwonych ostrzeżeń. Działają bez internetu, bez konta i bez abonamentu.</span>
+    </p>
+    <div class="actions" style="justify-content:flex-start;margin-top:18px">
+      <a class="btn btn-primary en" href="https://play.google.com/store/apps/details?id=com.calmtap.budget&amp;hl=en_US" target="_blank" rel="noopener">CalmTap Budget</a>
+      <a class="btn btn-primary pl" href="https://play.google.com/store/apps/details?id=com.calmtap.budget&amp;hl=pl" target="_blank" rel="noopener">Budżet domowy</a>
+      <a class="btn btn-secondary" href="./#apps"><span class="en">All our apps</span><span class="pl">Wszystkie nasze aplikacje</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span><a href="mailto:calmtap.apps@gmail.com">calmtap.apps@gmail.com</a></span>
+    <nav aria-label="Footer"><a href="https://www.facebook.com/calmtap.apps" rel="me">Facebook</a>
+      <a href="support.html"><span class="en">Support</span><span class="pl">Pomoc</span></a>
+      <a href="privacy-budget.html"><span class="en">Privacy policy</span><span class="pl">Polityka prywatności</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=20261130b"></script>
+<script>
+(function () {
+  var STORE = 'calmtap-minutnik';
+  var root = document.documentElement;
+
+  var el = {
+    stage: document.getElementById('stage'),
+    wrap: document.getElementById('dial-wrap'),
+    wedge: document.getElementById('dial-wedge'),
+    full: document.getElementById('dial-full'),
+    clock: document.getElementById('clock'),
+    status: document.getElementById('status'),
+    go: document.getElementById('go'),
+    goText: document.getElementById('go-text'),
+    iconPlay: document.getElementById('go-icon-play'),
+    iconPause: document.getElementById('go-icon-pause'),
+    plus5: document.getElementById('plus5'),
+    again: document.getElementById('again'),
+    big: document.getElementById('big'),
+    small: document.getElementById('small'),
+    undoRow: document.getElementById('undo-row'),
+    undo: document.getElementById('undo'),
+    presets: document.getElementById('presets'),
+    own: document.getElementById('own'),
+    ownSet: document.getElementById('own-set'),
+    what: document.getElementById('what'),
+    whatOut: document.getElementById('what-out'),
+    optSound: document.getElementById('opt-sound'),
+    optVibro: document.getElementById('opt-vibro'),
+    optWake: document.getElementById('opt-wake'),
+    clear: document.getElementById('clear'),
+    peek: document.getElementById('peek'),
+    peekTime: document.getElementById('peek-time')
+  };
+
+  function titleBase() {
+    var t = document.querySelector('title');
+    return (t && t.dataset[root.getAttribute('data-lang') === 'pl' ? 'pl' : 'en']) || 'CalmTap';
+  }
+
+  /* ---------- words in two languages ---------- */
+
+  function pl() { return root.getAttribute('data-lang') === 'pl'; }
+
+  var WORDS = {
+    setFor:   { pl: function (m) { return 'Ustawione na ' + m + ' ' + minutes(m) + '.'; },
+                en: function (m) { return 'Set for ' + m + (m === 1 ? ' minute.' : ' minutes.'); } },
+    left:     { pl: function (m) { return 'Zostało ' + (m < 1 ? 'mniej niż minuta' : m + ' ' + minutes(m)) + '.'; },
+                en: function (m) { return m < 1 ? 'Less than a minute left.' : m + (m === 1 ? ' minute left.' : ' minutes left.'); } },
+    paused:   { pl: 'Zatrzymane. Czas stoi.', en: 'Paused. The time is holding.' },
+    done:     { pl: 'Gotowe — czas minął.', en: 'Done — the time is up.' },
+    start:    { pl: 'Start', en: 'Start' },
+    pause:    { pl: 'Pauza', en: 'Pause' },
+    resume:   { pl: 'Dalej', en: 'Carry on' },
+    oneMore:  { pl: 'Jeszcze raz', en: 'Once more' }
+  };
+
+  function minutes(m) {
+    m = Math.round(m);
+    if (m === 1) return 'minutę';
+    var last = m % 10, two = m % 100;
+    if (last >= 2 && last <= 4 && (two < 12 || two > 14)) return 'minuty';
+    return 'minut';
+  }
+
+  function word(key, arg) {
+    var w = WORDS[key][pl() ? 'pl' : 'en'];
+    return typeof w === 'function' ? w(arg) : w;
+  }
+
+  /* ---------- what we remember ---------- */
+
+  var set = { mins: 10, what: '', sound: true, vibro: false, wake: true };
+
+  function load() {
+    var raw;
+    try { raw = localStorage.getItem(STORE); } catch (e) {}
+    if (!raw) return;
+    try {
+      var s = JSON.parse(raw);
+      if (s && typeof s === 'object') {
+        if (s.mins >= 1 && s.mins <= 180) set.mins = Math.round(s.mins);
+        if (typeof s.what === 'string') set.what = s.what.slice(0, 40);
+        if (typeof s.sound === 'boolean') set.sound = s.sound;
+        if (typeof s.vibro === 'boolean') set.vibro = s.vibro;
+        if (typeof s.wake === 'boolean') set.wake = s.wake;
+      }
+    } catch (e) {}
+  }
+
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(set)); } catch (e) {}
+  }
+
+  /* ---------- the clock itself ---------- */
+
+  var state = 'idle';          /* idle | run | hold | done */
+  var totalMs = 0;             /* the whole set time */
+  var leftMs = 0;              /* what is left when not running */
+  var endAt = 0;               /* when it finishes, while running */
+  var ticker = null;
+  var undoMemo = null;
+  var undoTimer = null;
+
+  function remaining() {
+    if (state === 'run') return Math.max(0, endAt - Date.now());
+    return Math.max(0, leftMs);
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function face(ms) {
+    var s = Math.ceil(ms / 1000);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    if (h > 0) return h + ':' + pad(m) + ':' + pad(sec);
+    return pad(m) + ':' + pad(sec);
+  }
+
+  function wedge(fraction) {
+    if (fraction >= 0.9995) {
+      el.full.style.display = 'block';
+      el.wedge.setAttribute('d', '');
+      return;
+    }
+    el.full.style.display = 'none';
+    if (fraction <= 0.0005) { el.wedge.setAttribute('d', ''); return; }
+    var a = fraction * 2 * Math.PI;
+    var r = 92, cx = 100, cy = 100;
+    var x = cx + r * Math.sin(a);
+    var y = cy - r * Math.cos(a);
+    var large = fraction > 0.5 ? 1 : 0;
+    el.wedge.setAttribute('d',
+      'M' + cx + ' ' + cy + ' L' + cx + ' ' + (cy - r) +
+      ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' Z');
+  }
+
+  /* the middle clock: one card per digit, like the counter in "O której wyjść" */
+
+  var cards = [];
+  var clockTxt = '';
+
+  function setClock(txt) {
+    if (txt === clockTxt) return;
+    var chars = txt.split('');
+    if (chars.length !== cards.length) {
+      el.clock.innerHTML = '';
+      cards = [];
+      chars.forEach(function (c) {
+        var s = document.createElement('span');
+        s.className = (c === ':') ? 'dc-sep' : 'dc-card';
+        s.textContent = c;
+        el.clock.appendChild(s);
+        cards.push(s);
+      });
+      el.clock.classList.toggle('dc-long', chars.length > 5);
+    } else {
+      chars.forEach(function (c, i) {
+        if (cards[i].textContent === c) return;
+        cards[i].textContent = c;
+        if (cards[i].classList.contains('dc-card')) {
+          cards[i].classList.remove('dc-go');
+          void cards[i].offsetWidth;
+          cards[i].classList.add('dc-go');
+        }
+      });
+    }
+    clockTxt = txt;
+  }
+
+  var lastShown = null;
+
+  function paint() {
+    var ms = remaining();
+    var txt = face(ms);
+    if (txt !== lastShown) {
+      setClock(txt);
+      el.peekTime.textContent = txt;
+      lastShown = txt;
+      if (state === 'run') document.title = txt + ' · ' + (pl() ? 'Minutnik' : 'Timer');
+    }
+    wedge(totalMs > 0 ? ms / totalMs : 0);
+    el.wrap.classList.toggle('dial-done', state === 'done');
+  }
+
+  function say() {
+    var ms = remaining();
+    var txt;
+    if (state === 'run') txt = word('left', Math.ceil(ms / 1000) / 60 < 1 ? 0 : Math.ceil(ms / 60000));
+    else if (state === 'hold') txt = word('paused');
+    else if (state === 'done') txt = word('done');
+    else txt = word('setFor', set.mins);
+    el.status.textContent = txt;
+  }
+
+  function buttons() {
+    var running = state === 'run';
+    el.iconPlay.style.display = running ? 'none' : 'block';
+    el.iconPause.style.display = running ? 'block' : 'none';
+    var label = running ? 'pause' : (state === 'hold' ? 'resume' : (state === 'done' ? 'oneMore' : 'start'));
+    el.goText.textContent = word(label);
+    el.plus5.hidden = state === 'idle';
+    el.again.hidden = state === 'idle';
+  }
+
+  var offScreen = false;
+
+  function peekShow() {
+    var show = offScreen && state !== 'idle';
+    el.peek.classList.toggle('peek-on', show);
+    el.peek.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+
+  function render() { paint(); say(); buttons(); peekShow(); }
+
+  function tick() {
+    if (state !== 'run') return;
+    if (Date.now() >= endAt) { finish(); return; }
+    paint();
+  }
+
+  function startTicker() {
+    stopTicker();
+    ticker = setInterval(tick, 200);
+  }
+
+  function stopTicker() {
+    if (ticker) { clearInterval(ticker); ticker = null; }
+  }
+
+  function setMinutes(m, keepUndo) {
+    if (!keepUndo) remember();
+    set.mins = m;
+    totalMs = m * 60000;
+    leftMs = totalMs;
+    state = 'idle';
+    stopTicker();
+    wakeOff();
+    document.title = titleBase();
+    lastShown = null;
+    markPresets();
+    save();
+    render();
+  }
+
+  function begin() {
+    if (leftMs <= 0) leftMs = totalMs;
+    endAt = Date.now() + leftMs;
+    state = 'run';
+    startTicker();
+    wakeOn();
+    primeSound();
+    lastShown = null;
+    render();
+  }
+
+  function hold() {
+    leftMs = remaining();
+    state = 'hold';
+    stopTicker();
+    wakeOff();
+    document.title = titleBase();
+    render();
+  }
+
+  function finish() {
+    leftMs = 0;
+    state = 'done';
+    stopTicker();
+    wakeOff();
+    document.title = titleBase();
+    lastShown = null;
+    render();
+    ring();
+  }
+
+  /* ---------- undo instead of "are you sure?" ---------- */
+
+  function remember() {
+    if (state === 'idle') { undoMemo = null; hideUndo(); return; }
+    undoMemo = { state: state, totalMs: totalMs, leftMs: remaining(), mins: set.mins };
+    el.undoRow.hidden = false;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, 12000);
+  }
+
+  function hideUndo() {
+    el.undoRow.hidden = true;
+    undoMemo = null;
+    if (undoTimer) { clearTimeout(undoTimer); undoTimer = null; }
+  }
+
+  el.undo.addEventListener('click', function () {
+    if (!undoMemo) { hideUndo(); return; }
+    var m = undoMemo;
+    hideUndo();
+    set.mins = m.mins;
+    totalMs = m.totalMs;
+    leftMs = m.leftMs;
+    markPresets();
+    save();
+    if (m.state === 'run') begin();
+    else { state = m.state; stopTicker(); lastShown = null; render(); }
+  });
+
+  /* ---------- the quiet sound at the end ---------- */
+
+  var actx = null;
+
+  function primeSound() {
+    if (!set.sound || actx) return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (C) actx = new C();
+    } catch (e) { actx = null; }
+  }
+
+  function chime(delay) {
+    if (!actx) return;
+    try {
+      if (actx.state === 'suspended') actx.resume();
+      var t0 = actx.currentTime + delay;
+      [523.25, 659.25, 783.99].forEach(function (f, i) {
+        var at = t0 + i * 0.4;
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine';
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.linearRampToValueAtTime(0.14, at + 0.07);
+        g.gain.exponentialRampToValueAtTime(0.0008, at + 1.6);
+        o.connect(g); g.connect(actx.destination);
+        o.start(at); o.stop(at + 1.7);
+      });
+    } catch (e) {}
+  }
+
+  function ring() {
+    if (set.sound) { primeSound(); chime(0); chime(2.6); }
+    if (set.vibro && navigator.vibrate) {
+      try { navigator.vibrate([220, 140, 220, 140, 220]); } catch (e) {}
+    }
+  }
+
+  /* ---------- keeping the screen awake ---------- */
+
+  var lock = null;
+
+  function wakeOn() {
+    if (!set.wake || !('wakeLock' in navigator)) return;
+    try {
+      navigator.wakeLock.request('screen').then(function (s) {
+        lock = s;
+        s.addEventListener('release', function () { lock = null; });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function wakeOff() {
+    if (!lock) return;
+    try { lock.release(); } catch (e) {}
+    lock = null;
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      if (state === 'run') { wakeOn(); tick(); }
+    }
+  });
+
+  /* ---------- controls ---------- */
+
+  el.go.addEventListener('click', function () {
+    if (state === 'run') hold();
+    else if (state === 'done') { leftMs = totalMs; hideUndo(); begin(); }
+    else begin();
+  });
+
+  el.again.addEventListener('click', function () {
+    remember();
+    leftMs = totalMs;
+    state = 'idle';
+    stopTicker();
+    wakeOff();
+    document.title = titleBase();
+    lastShown = null;
+    render();
+  });
+
+  el.plus5.addEventListener('click', function () {
+    remember();
+    totalMs += 300000;
+    if (state === 'run') { endAt += 300000; }
+    else { leftMs = remaining() + 300000; }
+    if (state === 'done') { state = 'hold'; }
+    set.mins = Math.round(totalMs / 60000);
+    markPresets();
+    save();
+    lastShown = null;
+    render();
+  });
+
+  function markPresets() {
+    el.presets.querySelectorAll('.pill').forEach(function (p) {
+      p.setAttribute('aria-pressed', Number(p.dataset.min) === set.mins ? 'true' : 'false');
+    });
+  }
+
+  el.presets.querySelectorAll('.pill').forEach(function (p) {
+    p.addEventListener('click', function () { setMinutes(Number(p.dataset.min)); });
+  });
+
+  function ownApply() {
+    var v = Math.round(Number(el.own.value));
+    if (!(v >= 1 && v <= 180)) return;
+    setMinutes(v);
+    el.own.value = '';
+  }
+
+  el.ownSet.addEventListener('click', ownApply);
+  el.own.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); ownApply(); }
+  });
+
+  /* ---------- the name above the dial ---------- */
+
+  function paintWhat() {
+    el.whatOut.textContent = set.what;
+  }
+
+  el.what.addEventListener('input', function () {
+    set.what = el.what.value.slice(0, 40);
+    paintWhat();
+    save();
+  });
+
+  function placeholders() {
+    el.what.placeholder = el.what.dataset[pl() ? 'phPl' : 'phEn'];
+  }
+
+  /* ---------- the three switches ---------- */
+
+  function toggle(btn, key) {
+    btn.addEventListener('click', function () {
+      set[key] = !set[key];
+      btn.setAttribute('aria-pressed', set[key] ? 'true' : 'false');
+      if (key === 'sound' && set[key]) primeSound();
+      if (key === 'wake') { if (set[key] && state === 'run') wakeOn(); else wakeOff(); }
+      save();
+    });
+  }
+
+  toggle(el.optSound, 'sound');
+  toggle(el.optVibro, 'vibro');
+  toggle(el.optWake, 'wake');
+
+  /* ---------- big screen ---------- */
+
+  function focusOn() {
+    document.body.classList.add('timer-focus');
+    try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } catch (e) {}
+  }
+
+  function focusOff() {
+    document.body.classList.remove('timer-focus');
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+  }
+
+  el.big.addEventListener('click', focusOn);
+  el.small.addEventListener('click', focusOff);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('timer-focus')) focusOff();
+  });
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement) document.body.classList.remove('timer-focus');
+  });
+
+  /* ---------- clear everything ---------- */
+
+  el.clear.addEventListener('click', function () {
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    set = { mins: 10, what: '', sound: true, vibro: false, wake: true };
+    el.what.value = '';
+    el.optSound.setAttribute('aria-pressed', 'true');
+    el.optVibro.setAttribute('aria-pressed', 'false');
+    el.optWake.setAttribute('aria-pressed', 'true');
+    paintWhat();
+    hideUndo();
+    setMinutes(10, true);
+  });
+
+  /* ---------- the slim bar when the dial scrolls away ---------- */
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (rows) {
+      rows.forEach(function (r) { offScreen = !r.isIntersecting; });
+      peekShow();
+    }, { threshold: 0 }).observe(el.wrap);
+  }
+
+  /* ---------- language changes while the page is open ---------- */
+
+  document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      placeholders();
+      lastShown = null;
+      render();
+    });
+  });
+
+  /* ---------- go ---------- */
+
+  load();
+  if (!('vibrate' in navigator)) { set.vibro = false; } else { el.optVibro.hidden = false; }
+  if ('wakeLock' in navigator) { el.optWake.hidden = false; } else { set.wake = false; }
+  el.what.value = set.what;
+  el.optSound.setAttribute('aria-pressed', set.sound ? 'true' : 'false');
+  el.optVibro.setAttribute('aria-pressed', set.vibro ? 'true' : 'false');
+  el.optWake.setAttribute('aria-pressed', set.wake ? 'true' : 'false');
+  placeholders();
+  paintWhat();
+  setMinutes(set.mins, true);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97c4463d27084087ad2cec40b9a7f027"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
